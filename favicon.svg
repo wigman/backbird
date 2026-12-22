@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <!-- BackBird's mark, simplified for 16 px: the bird on its back, feet up. -->
+  <style>
+    path { fill: none; stroke: #23231f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) { path { stroke: #efefea; } }
+  </style>
+  <g transform="translate(0 10)">
+    <path d="M3 21.5 11 20c2.500-7 13-9.500 20.500-7 5 1.800 7 5.500 4.500 8-2.500 2-14 2.200-25 1.200Z"/>
+    <path d="M35.200 15 39.500 10.500 37.600 17.400"/>
+    <path d="M20 12.600c-.400-2.600-1.400-4.600-3.200-6m0 0-2.600.200m2.600-.200.400-2.600"/>
+    <path d="M25 11.400c-.100-2.400-.800-4.400-2.200-6m0 0-2.500-.300m2.500.300 1-2.400"/>
+  </g>
+</svg>
