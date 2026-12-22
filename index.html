@@ -3,15 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BackBird — je Moneybird-administratie, leesbaar nadat je weg bent</title>
+    <title>BackBird — je oude Moneybird-administratie inzien zonder abonnement</title>
     <meta
       name="description"
-      content="BackBird is een gratis Mac-app waarmee je de jaarexports van Moneybird blijft doorbladeren: facturen, documenten, bank en rapporten. Alles blijft op je eigen computer."
+      content="Betalen om je oude boekhouding alleen nog in te zien hoeft niet. BackBird is een gratis Mac-app die de jaarexports van Moneybird leesbaar houdt: facturen, documenten, bank en rapporten, op je eigen computer."
     />
     <meta property="og:title" content="BackBird" />
-    <meta property="og:description" content="Je Moneybird-administratie, leesbaar nadat je weg bent. Gratis, voor de Mac." />
+    <meta property="og:description" content="Je oude Moneybird-administratie inzien zonder abonnement. Gratis, voor de Mac." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://backbird.nl/" />
+    <meta property="og:image" content="https://backbird.nl/img/years-nl.jpg" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <style>
       :root {
@@ -55,7 +56,7 @@
         color: inherit;
       }
       .wrap {
-        max-width: 880px;
+        max-width: 960px;
         margin: 0 auto;
         padding: 0 24px;
       }
@@ -178,6 +179,31 @@
         color: var(--muted);
         font-size: 14.5px;
       }
+      .shot {
+        margin: 44px 0 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 18px 48px -12px rgb(0 0 0 / 22%);
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .shots {
+        display: grid;
+        gap: 36px;
+      }
+      .shots .shot {
+        margin-top: 0;
+      }
+      .caption {
+        margin: 14px 2px 0;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
       section {
         padding: 34px 0;
         border-top: 1px solid var(--border);
@@ -276,19 +302,19 @@
       <main>
         <div class="hero">
           <h1>
-            <span lang="nl">Je Moneybird-administratie, leesbaar nadat je weg bent</span>
-            <span lang="en">Your Moneybird administration, still readable after you leave</span>
+            <span lang="nl">Niet betalen om je oude boekhouding in te zien</span>
+            <span lang="en">Don’t pay just to look at your old books</span>
           </h1>
           <p class="lead">
             <span lang="nl">
-              BackBird is een Mac-app die de jaarexports van Moneybird inleest en je administratie laat zien zoals je
-              gewend was: facturen, documenten, contacten, bank en rapporten. Alleen lezen, en alles blijft op je eigen
-              computer.
+              Je bent klaar met Moneybird, maar je administratie moet je nog jaren kunnen raadplegen. Daar hoef je geen
+              abonnement voor aan te houden. BackBird leest de jaarexports van Moneybird en laat alles zien zoals je gewend
+              was: facturen, documenten, contacten, bank en rapporten. Gratis, alleen lezen, op je eigen computer.
             </span>
             <span lang="en">
-              BackBird is a Mac app that reads Moneybird's year exports and shows your administration the way you used
-              to browse it: invoices, documents, contacts, bank and reports. Read-only, and everything stays on your own
-              computer.
+              You are done with Moneybird, but you need to be able to consult your books for years to come. You don’t have
+              to keep a subscription for that. BackBird reads Moneybird’s year exports and shows everything the way you
+              used to browse it: invoices, documents, contacts, bank and reports. Free, read-only, on your own computer.
             </span>
           </p>
           <a class="download" href="https://github.com/wigman/backbird/releases/latest/download/BackBird-0.1.0-arm64.dmg">
@@ -302,6 +328,10 @@
             <span lang="nl">Versie 0.1.0 · gratis · Apple Silicon (M1 of nieuwer) · macOS 12 of nieuwer · 72 MB</span>
             <span lang="en">Version 0.1.0 · free · Apple Silicon (M1 or later) · macOS 12 or later · 72 MB</span>
           </p>
+          <figure class="shot">
+            <img lang="nl" src="img/overview-nl.jpg" width="2000" height="1250" alt="BackBird met het overzicht van een voorbeeldadministratie: bank, verkoopfacturen, inkomend en recente boekingen" />
+            <img lang="en" src="img/overview-en.jpg" width="2000" height="1250" alt="BackBird showing the overview of a sample administration: bank, sales invoices, incoming and recent bookings" loading="lazy" />
+          </figure>
         </div>
 
         <section>
@@ -341,6 +371,39 @@
               </p>
             </div>
           </div>
+        </section>
+
+        <section>
+          <h2>
+            <span lang="nl">Zo ziet het eruit</span>
+            <span lang="en">What it looks like</span>
+          </h2>
+          <div class="shots">
+            <div>
+              <figure class="shot">
+            <img lang="nl" src="img/years-nl.jpg" width="2000" height="1250" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
+            <img lang="en" src="img/years-en.jpg" width="2000" height="1250" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
+          </figure>
+              <p class="caption">
+                <span lang="nl">Jaar op jaar: omzet, kosten en resultaat van al je boekjaren naast elkaar.</span>
+                <span lang="en">Year over year: revenue, costs and result of all your financial years side by side.</span>
+              </p>
+            </div>
+            <div>
+              <figure class="shot">
+            <img lang="nl" src="img/invoice-nl.jpg" width="2000" height="1719" alt="Een verkoopfactuur met regels, betaalgeschiedenis en daaronder de originele pdf" loading="lazy" />
+            <img lang="en" src="img/invoice-en.jpg" width="2000" height="1719" alt="A sales invoice with its lines, payment history and the original PDF below" loading="lazy" />
+          </figure>
+              <p class="caption">
+                <span lang="nl">Elke factuur met haar regels, geschiedenis en de originele pdf.</span>
+                <span lang="en">Every invoice with its lines, history and the original PDF.</span>
+              </p>
+            </div>
+          </div>
+          <p class="meta">
+            <span lang="nl">De schermafbeeldingen tonen een verzonnen voorbeeldadministratie.</span>
+            <span lang="en">The screenshots show an invented sample administration.</span>
+          </p>
         </section>
 
         <section>
