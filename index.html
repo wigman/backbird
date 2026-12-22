@@ -236,6 +236,47 @@
         color: var(--muted);
         font-size: 15.5px;
       }
+      .give h3 {
+        max-width: 22em;
+        margin: 0 0 10px;
+        font-size: clamp(22px, 3.2vw, 28px);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .give > p {
+        max-width: 38em;
+        margin: 0;
+        color: var(--muted);
+      }
+      .charities {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        margin: 22px 0;
+      }
+      .charities a {
+        display: grid;
+        gap: 2px;
+        padding: 16px 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+        text-decoration: none;
+      }
+      .charities a:hover {
+        border-color: var(--text);
+      }
+      .charities a span {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .charities a strong::after {
+        content: " →";
+        color: var(--amber);
+      }
+      .give .sponsor {
+        color: var(--text);
+      }
       ol.steps {
         display: grid;
         gap: 12px;
@@ -425,6 +466,43 @@
               <span lang="en">Browse your administration. Several years and several administrations sit side by side.</span>
             </li>
           </ol>
+        </section>
+
+        <section>
+          <h2>
+            <span lang="nl">Wat het kost</span>
+            <span lang="en">What it costs</span>
+          </h2>
+          <div class="give">
+            <h3>
+              <span lang="nl">Je kunt niet betalen voor BackBird. Je kunt wel €&nbsp;5 aan een goed doel geven.</span>
+              <span lang="en">You can’t pay for BackBird. You can give €&nbsp;5 to a charity.</span>
+            </h3>
+            <p>
+              <span lang="nl">BackBird is gratis en blijft dat. Scheelt het je een abonnement? Geef dan een klein deel daarvan aan een van deze goede doelen. Je doneert rechtstreeks op hun eigen site en kiest daar zelf het bedrag.</span>
+              <span lang="en">BackBird is free and stays free. If it saves you a subscription, consider giving a small part of that to one of these charities. You donate directly on their own site and choose the amount there.</span>
+            </p>
+            <div class="charities">
+              <a href="https://www.vogelbescherming.nl/steun-ons/doneer" rel="noopener">
+                <strong>Vogelbescherming Nederland</strong>
+                <span lang="nl">Voor vogels die nog wél vliegen</span>
+                <span lang="en">For birds that are still flying</span>
+              </a>
+              <a href="https://doneer.rodekruis.nl/doneer" rel="noopener">
+                <strong>Het Rode Kruis</strong>
+                <span lang="nl">Noodhulp, dichtbij en ver weg</span>
+                <span lang="en">Emergency aid, near and far</span>
+              </a>
+            </div>
+            <p class="sponsor">
+              <span lang="nl">BackBird wordt mogelijk gemaakt door <a href="https://www.hyva.io/" rel="noopener">Hyvä</a>.</span>
+              <span lang="en">BackBird is made possible by <a href="https://www.hyva.io/" rel="noopener">Hyvä</a>.</span>
+            </p>
+            <p class="meta">
+              <span lang="nl">BackBird is niet verbonden aan deze goede doelen en ontvangt niets van je gift.</span>
+              <span lang="en">BackBird is not affiliated with these charities and receives nothing from your gift.</span>
+            </p>
+          </div>
         </section>
 
         <section>
