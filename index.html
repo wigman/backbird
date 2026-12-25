@@ -538,7 +538,7 @@
     </div>
 
     <script>
-      // Dutch unless the browser prefers English; the choice is remembered.
+      // Dutch by default; a choice for English is remembered.
       const root = document.documentElement;
       const stored = (() => {
         try {
@@ -553,7 +553,7 @@
           localStorage.setItem("lang", lang);
         } catch {}
       };
-      root.lang = stored ?? (navigator.language.toLowerCase().startsWith("nl") ? "nl" : navigator.language.toLowerCase().startsWith("en") ? "en" : "nl");
+      root.lang = stored === "en" ? "en" : "nl";
       for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => pick(button.dataset.lang));
     </script>
   </body>
