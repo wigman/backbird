@@ -6,10 +6,10 @@
     <title>BackBird — je Moneybird-archief terug, gratis</title>
     <meta
       name="description"
-      content="Het gratis archief van Moneybird is gestopt. BackBird is een gratis app voor Mac en Linux die de jaarexports van Moneybird leesbaar houdt: facturen, documenten, bank en rapporten, op je eigen computer."
+      content="Het gratis archief van Moneybird is gestopt. BackBird is een gratis app voor Mac, Windows en Linux die de jaarexports van Moneybird leesbaar houdt: facturen, documenten, bank en rapporten, op je eigen computer."
     />
     <meta property="og:title" content="BackBird" />
-    <meta property="og:description" content="Je Moneybird-archief terug. Gratis, voor Mac en Linux." />
+    <meta property="og:description" content="Je Moneybird-archief terug. Gratis, voor Mac, Windows en Linux." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://backbird.nl/" />
     <meta property="og:image" content="https://backbird.nl/img/share.jpg" />
@@ -52,9 +52,10 @@
       html[lang="en"] [lang="nl"] {
         display: none;
       }
-      /* The same for Mac and Linux: the switch sets data-os on <html>. */
-      html[data-os="mac"] .linux,
-      html[data-os="linux"] .mac {
+      /* The same for Mac, Windows and Linux: the switch sets data-os on <html>. */
+      html:not([data-os="mac"]) .mac,
+      html:not([data-os="windows"]) .windows,
+      html:not([data-os="linux"]) .linux {
         display: none !important;
       }
       a {
@@ -136,6 +137,7 @@
       html[lang="nl"] .langs [data-lang="nl"],
       html[lang="en"] .langs [data-lang="en"],
       html[data-os="mac"] .systems [data-system="mac"],
+      html[data-os="windows"] .systems [data-system="windows"],
       html[data-os="linux"] .systems [data-system="linux"] {
         background: var(--surface);
         color: var(--text);
@@ -387,8 +389,9 @@
               used to browse it: invoices, documents, contacts, bank and reports. Free, read-only, on your own computer.
             </span>
           </p>
-          <div class="systems" role="group" aria-label="Mac / Linux">
+          <div class="systems" role="group" aria-label="Mac / Windows / Linux">
             <button type="button" data-system="mac">Mac</button>
+            <button type="button" data-system="windows">Windows</button>
             <button type="button" data-system="linux">Linux</button>
           </div>
           <div class="mac">
@@ -402,6 +405,19 @@
             <p class="meta">
               <span lang="nl">Versie 0.1.1 · gratis · Apple Silicon (M1 of nieuwer) · macOS 12 of nieuwer · 72 MB</span>
               <span lang="en">Version 0.1.1 · free · Apple Silicon (M1 or later) · macOS 12 or later · 72 MB</span>
+            </p>
+          </div>
+          <div class="windows">
+            <a class="download" href="https://github.com/wigman/backbird/releases/download/v0.1.1/BackBird-0.1.1-x64-setup.exe">
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M10 3.500v9M6.500 9.500 10 13l3.500-3.500M4 16.500h12" />
+              </svg>
+              <span lang="nl">Download voor Windows</span>
+              <span lang="en">Download for Windows</span>
+            </a>
+            <p class="meta">
+              <span lang="nl">Versie 0.1.1 · gratis · Windows 10 of 11, 64-bit · 60 MB</span>
+              <span lang="en">Version 0.1.1 · free · Windows 10 or 11, 64-bit · 60 MB</span>
             </p>
           </div>
           <div class="linux">
@@ -429,8 +445,10 @@
           </div>
           <figure class="shot">
             <img class="mac" lang="nl" src="img/overview-nl.jpg" width="2000" height="1250" alt="BackBird met het overzicht van een voorbeeldadministratie: bank, verkoopfacturen, inkomend en recente boekingen" />
+            <img class="windows" lang="nl" src="img/windows-overview-nl.jpg" width="2000" height="1175" alt="BackBird met het overzicht van een voorbeeldadministratie: bank, verkoopfacturen, inkomend en recente boekingen" loading="lazy" />
             <img class="linux" lang="nl" src="img/linux-overview-nl.jpg" width="2000" height="1250" alt="BackBird met het overzicht van een voorbeeldadministratie: bank, verkoopfacturen, inkomend en recente boekingen" loading="lazy" />
             <img class="mac" lang="en" src="img/overview-en.jpg" width="2000" height="1250" alt="BackBird showing the overview of a sample administration: bank, sales invoices, incoming and recent bookings" loading="lazy" />
+            <img class="windows" lang="en" src="img/windows-overview-en.jpg" width="2000" height="1175" alt="BackBird showing the overview of a sample administration: bank, sales invoices, incoming and recent bookings" loading="lazy" />
             <img class="linux" lang="en" src="img/linux-overview-en.jpg" width="2000" height="1250" alt="BackBird showing the overview of a sample administration: bank, sales invoices, incoming and recent bookings" loading="lazy" />
           </figure>
         </div>
@@ -480,8 +498,9 @@
             <span lang="nl">Zo ziet het eruit</span>
             <span lang="en">What it looks like</span>
           </h2>
-          <div class="systems" role="group" aria-label="Mac / Linux">
+          <div class="systems" role="group" aria-label="Mac / Windows / Linux">
             <button type="button" data-system="mac">Mac</button>
+            <button type="button" data-system="windows">Windows</button>
             <button type="button" data-system="linux">Linux</button>
           </div>
           </div>
@@ -489,8 +508,10 @@
             <div>
               <figure class="shot">
             <img class="mac" lang="nl" src="img/years-nl.jpg" width="2000" height="1250" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
+            <img class="windows" lang="nl" src="img/windows-years-nl.jpg" width="2000" height="1175" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
             <img class="linux" lang="nl" src="img/linux-years-nl.jpg" width="2000" height="1250" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
             <img class="mac" lang="en" src="img/years-en.jpg" width="2000" height="1250" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
+            <img class="windows" lang="en" src="img/windows-years-en.jpg" width="2000" height="1175" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
             <img class="linux" lang="en" src="img/linux-years-en.jpg" width="2000" height="1250" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
           </figure>
               <p class="caption">
@@ -501,8 +522,10 @@
             <div>
               <figure class="shot">
             <img class="mac" lang="nl" src="img/invoice-nl.jpg" width="2000" height="1719" alt="Een verkoopfactuur met regels, betaalgeschiedenis en daaronder de originele pdf" loading="lazy" />
+            <img class="windows" lang="nl" src="img/windows-invoice-nl.jpg" width="2000" height="1175" alt="Een verkoopfactuur met regels, betaalgeschiedenis en daaronder de originele pdf" loading="lazy" />
             <img class="linux" lang="nl" src="img/linux-invoice-nl.jpg" width="2000" height="1719" alt="Een verkoopfactuur met regels, betaalgeschiedenis en daaronder de originele pdf" loading="lazy" />
             <img class="mac" lang="en" src="img/invoice-en.jpg" width="2000" height="1719" alt="A sales invoice with its lines, payment history and the original PDF below" loading="lazy" />
+            <img class="windows" lang="en" src="img/windows-invoice-en.jpg" width="2000" height="1175" alt="A sales invoice with its lines, payment history and the original PDF below" loading="lazy" />
             <img class="linux" lang="en" src="img/linux-invoice-en.jpg" width="2000" height="1719" alt="A sales invoice with its lines, payment history and the original PDF below" loading="lazy" />
           </figure>
               <p class="caption">
@@ -592,6 +615,14 @@
             <li class="mac">
               <span lang="nl">Installeren: open het gedownloade bestand en sleep BackBird naar Programma's.</span>
               <span lang="en">To install: open the downloaded file and drag BackBird to Applications.</span>
+            </li>
+            <li class="windows">
+              <span lang="nl">Installeren: open het gedownloade bestand. BackBird is niet ondertekend, dus Windows kan waarschuwen voor een onbekende uitgever. Kies dan <em>Meer informatie</em> en <em>Toch uitvoeren</em>. Je hebt geen beheerdersrechten nodig.</span>
+              <span lang="en">To install: open the downloaded file. BackBird is not signed, so Windows may warn about an unknown publisher. Choose <em>More info</em> and then <em>Run anyway</em>. You do not need administrator rights.</span>
+            </li>
+            <li class="windows">
+              <span lang="nl">De Windows-versie is nieuw. Werkt er iets niet, <a href="https://github.com/wigman/backbird/issues">laat het weten</a>.</span>
+              <span lang="en">The Windows version is new. If something does not work, <a href="https://github.com/wigman/backbird/issues">let me know</a>.</span>
             </li>
             <li class="linux">
               <span lang="nl">Installeren op Ubuntu of Debian: <code>sudo apt install ./backbird_0.1.1_amd64.deb</code>. Op Fedora: <code>sudo dnf install ./backbird-0.1.1-1.x86_64.rpm</code>.</span>
