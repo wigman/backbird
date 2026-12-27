@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="nl" data-os="mac">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BackBird — je Moneybird-archief terug, gratis</title>
+    <meta
+      name="description"
+      content="Het gratis archief van Moneybird is gestopt. BackBird is een gratis app voor Mac, Windows en Linux die de jaarexports van Moneybird leesbaar houdt: facturen, documenten, bank en rapporten, op je eigen computer."
+    />
+    <meta property="og:title" content="BackBird" />
+    <meta property="og:description" content="Je Moneybird-archief terug. Gratis, voor Mac, Windows en Linux." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://backbird.nl/" />
+    <meta property="og:image" content="https://backbird.nl/img/share.jpg" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f5f2;
+        --surface: #ffffff;
+        --text: #1c1c19;
+        --muted: #63635c;
+        --border: #e3e3dd;
+        --ink: #1c1c19;
+        --on-ink: #f4f4ef;
+        --amber: #d98a1f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161614;
+          --surface: #1f1f1c;
+          --text: #efefea;
+          --muted: #a3a39a;
+          --border: #33332e;
+          --ink: #efefea;
+          --on-ink: #1c1c19;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* One language shows at a time; the switch sets the lang attribute on <html>. */
+      html[lang="nl"] [lang="en"],
+      html[lang="en"] [lang="nl"] {
+        display: none;
+      }
+      /* The same for Mac, Windows and Linux: the switch sets data-os on <html>. */
+      html:not([data-os="mac"]) .mac,
+      html:not([data-os="windows"]) .windows,
+      html:not([data-os="linux"]) .linux {
+        display: none !important;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+      .bird {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        overflow: visible;
+      }
+      .bird .eye {
+        stroke: var(--amber);
+      }
+      /* Not quite gone: now and then one leg twitches. */
+      .bird .leg {
+        transform-box: view-box;
+        transform-origin: 20px 12.6px;
+        animation: twitch 9s ease-in-out 2s infinite;
+      }
+      @keyframes twitch {
+        0%,
+        92%,
+        100% {
+          transform: rotate(0);
+        }
+        94% {
+          transform: rotate(-16deg);
+        }
+        96% {
+          transform: rotate(7deg);
+        }
+        98% {
+          transform: rotate(-9deg);
+        }
+      }
+      .langs,
+      .systems {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 9px;
+        background: color-mix(in srgb, var(--text) 8%, transparent);
+      }
+      .langs button,
+      .systems button {
+        padding: 4px 10px;
+        border: 0;
+        border-radius: 7px;
+        background: none;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      html[lang="nl"] .langs [data-lang="nl"],
+      html[lang="en"] .langs [data-lang="en"],
+      html[data-os="mac"] .systems [data-system="mac"],
+      html[data-os="windows"] .systems [data-system="windows"],
+      html[data-os="linux"] .systems [data-system="linux"] {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .hero {
+        padding: 56px 0 44px;
+      }
+      .hero .bird {
+        width: 132px;
+        height: 82px;
+        margin-bottom: 26px;
+      }
+      h1 {
+        max-width: 15em;
+        margin: 0;
+        font-size: clamp(34px, 6vw, 56px);
+        font-weight: 750;
+        letter-spacing: -0.035em;
+        line-height: 1.04;
+      }
+      .lead {
+        max-width: 34em;
+        margin: 20px 0 30px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+      .download {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border-radius: 12px;
+        background: var(--ink);
+        color: var(--on-ink);
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .download:hover {
+        filter: brightness(1.15);
+      }
+      .download svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .downloads {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .systems {
+        margin-bottom: 18px;
+      }
+      .shots-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .shots-head h2,
+      .shots-head .systems {
+        margin: 0;
+      }
+      .meta {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      .shot {
+        margin: 44px 0 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 18px 48px -12px rgb(0 0 0 / 22%);
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .shots {
+        display: grid;
+        gap: 36px;
+      }
+      .shots .shot {
+        margin-top: 0;
+      }
+      .caption {
+        margin: 14px 2px 0;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      section {
+        padding: 34px 0;
+        border-top: 1px solid var(--border);
+      }
+      h2 {
+        margin: 0 0 18px;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 17px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .give h3 {
+        max-width: 22em;
+        margin: 0 0 10px;
+        font-size: clamp(22px, 3.2vw, 28px);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .give > p {
+        max-width: 38em;
+        margin: 0;
+        color: var(--muted);
+      }
+      .charities {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        margin: 22px 0;
+      }
+      .charities a {
+        display: grid;
+        gap: 2px;
+        padding: 16px 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+        text-decoration: none;
+      }
+      .charities a:hover {
+        border-color: var(--text);
+      }
+      .charities a span {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .charities a strong::after {
+        content: " →";
+        color: var(--amber);
+      }
+      .give .sponsor {
+        color: var(--text);
+      }
+      ol.steps {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      ol.steps li {
+        position: relative;
+        padding-left: 44px;
+        counter-increment: step;
+      }
+      ol.steps li::before {
+        position: absolute;
+        top: 1px;
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--on-ink);
+        font-size: 14px;
+        font-weight: 700;
+        content: counter(step);
+      }
+      ul.plain {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+      footer {
+        padding: 30px 0 56px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/">
+          <svg class="bird" viewBox="0 0 42 26" width="42" height="26" aria-hidden="true">
+            <path d="M3 21.5 11 20c2.500-7 13-9.500 20.500-7 5 1.800 7 5.500 4.500 8-2.500 2-14 2.200-25 1.200Z" />
+            <path d="M35.200 15 39.500 10.500 37.600 17.400" />
+            <path d="M14 21c3-4.200 10-5.400 16-3.800" />
+            <path class="leg" d="M20 12.600c-.400-2.600-1.400-4.600-3.200-6m0 0-2.400.200m2.400-.200-1.600-1.800m1.600 1.800.600-2.300" />
+            <path d="M25 11.400c-.100-2.400-.800-4.400-2.200-6m0 0-2.300-.200m2.300.200-1.200-2m1.200 2 1-2.100" />
+            <path class="eye" d="m32.600 17.200 1.800 1.800m0-1.800-1.800 1.800" />
+          </svg>
+          BackBird
+        </a>
+        <div class="langs" role="group" aria-label="Taal / Language">
+          <button type="button" data-lang="nl">NL</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="hero">
+          <h1>
+            <span lang="nl">Je Moneybird-archief terug. Gratis.</span>
+            <span lang="en">Your Moneybird archive, back. Free.</span>
+          </h1>
+          <p class="lead">
+            <span lang="nl">
+              Het gratis archief van Moneybird is gestopt. Ook van een bedrijf dat niet meer bestaat,
+              moet/wil je de administratie nog jaren kunnen raadplegen. BackBird leest de jaarexports van Moneybird en maakt er weer een
+              overzichtelijk geheel van: facturen, documenten, contacten, bank en rapporten. Gratis, alleen lezen, op je eigen computer.
+            </span>
+            <span lang="en">
+              Moneybird’s free archive has ended. Even when a company no longer exists,
+              you need or want to be able to consult its books for years to come. BackBird reads Moneybird’s year exports and brings it all
+              back together: invoices, documents, contacts, bank and reports. Free, read-only, on your own computer.
+            </span>
+          </p>
+          <div class="systems" role="group" aria-label="Mac / Windows / Linux">
+            <button type="button" data-system="mac">Mac</button>
+            <button type="button" data-system="windows">Windows</button>
+            <button type="button" data-system="linux">Linux</button>
+          </div>
+          <div class="mac">
+            <a class="download" href="https://github.com/wigman/backbird/releases/download/v0.2.0/BackBird-0.2.0-arm64.dmg">
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M10 3.500v9M6.500 9.500 10 13l3.500-3.500M4 16.500h12" />
+              </svg>
+              <span lang="nl">Download voor de Mac</span>
+              <span lang="en">Download for Mac</span>
+            </a>
+            <p class="meta">
+              <span lang="nl">Versie 0.2.0 · gratis · Apple Silicon (M1 of nieuwer) · macOS 12 of nieuwer · 72 MB</span>
+              <span lang="en">Version 0.2.0 · free · Apple Silicon (M1 or later) · macOS 12 or later · 72 MB</span>
+            </p>
+          </div>
+          <div class="windows">
+            <a class="download" href="https://github.com/wigman/backbird/releases/download/v0.2.0/BackBird-0.2.0-x64-setup.exe">
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M10 3.500v9M6.500 9.500 10 13l3.500-3.500M4 16.500h12" />
+              </svg>
+              <span lang="nl">Download voor Windows</span>
+              <span lang="en">Download for Windows</span>
+            </a>
+            <p class="meta">
+              <span lang="nl">Versie 0.2.0 · gratis · Windows 10 of 11, 64-bit · 60 MB</span>
+              <span lang="en">Version 0.2.0 · free · Windows 10 or 11, 64-bit · 60 MB</span>
+            </p>
+          </div>
+          <div class="linux">
+            <div class="downloads">
+              <a class="download" href="https://github.com/wigman/backbird/releases/download/v0.2.0/backbird_0.2.0_amd64.deb">
+                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M10 3.500v9M6.500 9.500 10 13l3.500-3.500M4 16.500h12" />
+              </svg>
+                Ubuntu / Debian (.deb)
+              </a>
+              <a class="download" href="https://github.com/wigman/backbird/releases/download/v0.2.0/backbird-0.2.0-1.x86_64.rpm">
+                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M10 3.500v9M6.500 9.500 10 13l3.500-3.500M4 16.500h12" />
+              </svg>
+                Fedora (.rpm)
+              </a>
+            </div>
+            <p class="meta">
+              <span lang="nl">Versie 0.2.0 · gratis · Intel/AMD, 64-bit · Ubuntu 22.04+, Debian 12+ of Fedora · 80 MB</span>
+              <span lang="en">Version 0.2.0 · free · Intel/AMD, 64-bit · Ubuntu 22.04+, Debian 12+ or Fedora · 80 MB</span>
+              <br />
+              <span lang="nl">Voor ARM: <a href="https://github.com/wigman/backbird/releases/download/v0.2.0/backbird_0.2.0_arm64.deb">.deb</a> of <a href="https://github.com/wigman/backbird/releases/download/v0.2.0/backbird-0.2.0-1.aarch64.rpm">.rpm</a></span>
+              <span lang="en">For ARM: <a href="https://github.com/wigman/backbird/releases/download/v0.2.0/backbird_0.2.0_arm64.deb">.deb</a> or <a href="https://github.com/wigman/backbird/releases/download/v0.2.0/backbird-0.2.0-1.aarch64.rpm">.rpm</a></span>
+            </p>
+          </div>
+          <figure class="shot">
+            <img class="mac" lang="nl" src="img/overview-nl.jpg" width="2000" height="1250" alt="BackBird met het overzicht van een voorbeeldadministratie: de jaren in het archief, het resultaat per maand, wat openstaat en wat er via de bank ging" />
+            <img class="windows" lang="nl" src="img/windows-overview-nl.jpg" width="2000" height="1175" alt="BackBird met het overzicht van een voorbeeldadministratie: de jaren in het archief, het resultaat per maand, wat openstaat en wat er via de bank ging" loading="lazy" />
+            <img class="linux" lang="nl" src="img/linux-overview-nl.jpg" width="2000" height="1250" alt="BackBird met het overzicht van een voorbeeldadministratie: de jaren in het archief, het resultaat per maand, wat openstaat en wat er via de bank ging" loading="lazy" />
+            <img class="mac" lang="en" src="img/overview-en.jpg" width="2000" height="1250" alt="BackBird showing the overview of a sample administration: the years in the archive, the result per month, what is open and what went through the bank" loading="lazy" />
+            <img class="windows" lang="en" src="img/windows-overview-en.jpg" width="2000" height="1175" alt="BackBird showing the overview of a sample administration: the years in the archive, the result per month, what is open and what went through the bank" loading="lazy" />
+            <img class="linux" lang="en" src="img/linux-overview-en.jpg" width="2000" height="1250" alt="BackBird showing the overview of a sample administration: the years in the archive, the result per month, what is open and what went through the bank" loading="lazy" />
+          </figure>
+        </div>
+
+        <section>
+          <h2>
+            <span lang="nl">Wat je ermee kunt</span>
+            <span lang="en">What you can do</span>
+          </h2>
+          <div class="grid">
+            <div class="card">
+              <h3>
+                <span lang="nl">Alles terugvinden</span>
+                <span lang="en">Find everything</span>
+              </h3>
+              <p>
+                <span lang="nl">Verkoopfacturen, inkoopfacturen, offertes en banktransacties, met de originele pdf's. Zoeken werkt ook in de tekst van die pdf's en op bedrag.</span>
+                <span lang="en">Sales invoices, purchase invoices, quotes and bank transactions, with the original PDFs. Search also reaches the text inside those PDFs, and amounts.</span>
+              </p>
+            </div>
+            <div class="card">
+              <h3>
+                <span lang="nl">Rapporten over elke periode</span>
+                <span lang="en">Reports for any period</span>
+              </h3>
+              <p>
+                <span lang="nl">Winst en verlies, balans, kasstroom, grootboek en een btw-aangifte, ook over meerdere jaren heen. Exporteren naar CSV of pdf.</span>
+                <span lang="en">Profit and loss, balance sheet, cash flow, ledger and a Dutch VAT return, across years too. Export to CSV or PDF.</span>
+              </p>
+            </div>
+            <div class="card">
+              <h3>
+                <span lang="nl">Van jou, op jouw computer</span>
+                <span lang="en">Yours, on your computer</span>
+              </h3>
+              <p>
+                <span lang="nl">Geen account, geen abonnement, en het werkt zonder internet. Je administratie blijft op je eigen computer. BackBird leest je exports en verandert er niets aan.</span>
+                <span lang="en">No account, no subscription, and it works without internet. Your administration stays on your own computer. BackBird reads your exports and changes nothing in them.</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="shots-head">
+          <h2>
+            <span lang="nl">Zo ziet het eruit</span>
+            <span lang="en">What it looks like</span>
+          </h2>
+          <div class="systems" role="group" aria-label="Mac / Windows / Linux">
+            <button type="button" data-system="mac">Mac</button>
+            <button type="button" data-system="windows">Windows</button>
+            <button type="button" data-system="linux">Linux</button>
+          </div>
+          </div>
+          <div class="shots">
+            <div>
+              <figure class="shot">
+            <img class="mac" lang="nl" src="img/years-nl.jpg" width="2000" height="1250" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
+            <img class="windows" lang="nl" src="img/windows-years-nl.jpg" width="2000" height="1175" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
+            <img class="linux" lang="nl" src="img/linux-years-nl.jpg" width="2000" height="1250" alt="Rapport jaar op jaar: omzet, kosten en resultaat van drie jaren naast elkaar, met de grootste klanten per jaar" loading="lazy" />
+            <img class="mac" lang="en" src="img/years-en.jpg" width="2000" height="1250" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
+            <img class="windows" lang="en" src="img/windows-years-en.jpg" width="2000" height="1175" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
+            <img class="linux" lang="en" src="img/linux-years-en.jpg" width="2000" height="1250" alt="Year over year report: revenue, costs and result of three years side by side, with the largest customers per year" loading="lazy" />
+          </figure>
+              <p class="caption">
+                <span lang="nl">Jaar op jaar: omzet, kosten en resultaat van al je boekjaren naast elkaar.</span>
+                <span lang="en">Year over year: revenue, costs and result of all your financial years side by side.</span>
+              </p>
+            </div>
+            <div>
+              <figure class="shot">
+            <img class="mac" lang="nl" src="img/invoice-nl.jpg" width="2000" height="1250" alt="Een verkoopfactuur met bovenaan een tijdlijn van factuurdatum tot betaling, en daaronder de regels naast de originele pdf" loading="lazy" />
+            <img class="windows" lang="nl" src="img/windows-invoice-nl.jpg" width="2000" height="1175" alt="Een verkoopfactuur met bovenaan een tijdlijn van factuurdatum tot betaling, en daaronder de regels naast de originele pdf" loading="lazy" />
+            <img class="linux" lang="nl" src="img/linux-invoice-nl.jpg" width="2000" height="1250" alt="Een verkoopfactuur met bovenaan een tijdlijn van factuurdatum tot betaling, en daaronder de regels naast de originele pdf" loading="lazy" />
+            <img class="mac" lang="en" src="img/invoice-en.jpg" width="2000" height="1250" alt="A sales invoice with a timeline from invoice date to payment at the top, and its lines beside the original PDF below" loading="lazy" />
+            <img class="windows" lang="en" src="img/windows-invoice-en.jpg" width="2000" height="1175" alt="A sales invoice with a timeline from invoice date to payment at the top, and its lines beside the original PDF below" loading="lazy" />
+            <img class="linux" lang="en" src="img/linux-invoice-en.jpg" width="2000" height="1250" alt="A sales invoice with a timeline from invoice date to payment at the top, and its lines beside the original PDF below" loading="lazy" />
+          </figure>
+              <p class="caption">
+                <span lang="nl">Elke factuur met haar regels, geschiedenis en de originele pdf.</span>
+                <span lang="en">Every invoice with its lines, history and the original PDF.</span>
+              </p>
+            </div>
+          </div>
+          <p class="meta">
+            <span lang="nl">De schermafbeeldingen tonen een verzonnen voorbeeldadministratie.</span>
+            <span lang="en">The screenshots show an invented sample administration.</span>
+          </p>
+        </section>
+
+        <section>
+          <h2>
+            <span lang="nl">Zo werkt het</span>
+            <span lang="en">How it works</span>
+          </h2>
+          <ol class="steps">
+            <li>
+              <span lang="nl">Download in Moneybird per boekjaar een jaarexport. Je krijgt één zipbestand per jaar.</span>
+              <span lang="en">In Moneybird, download a year export for each financial year. You get one zip file per year.</span>
+            </li>
+            <li>
+              <span lang="nl">Open BackBird en sleep de zipbestanden op de importpagina.</span>
+              <span lang="en">Open BackBird and drop the zip files on the import page.</span>
+            </li>
+            <li>
+              <span lang="nl">Blader door je administratie. Meerdere jaren en meerdere administraties staan naast elkaar.</span>
+              <span lang="en">Browse your administration. Several years and several administrations sit side by side.</span>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>
+            <span lang="nl">Wat het kost</span>
+            <span lang="en">What it costs</span>
+          </h2>
+          <div class="give">
+            <h3>
+              <span lang="nl">Je kunt niet betalen voor BackBird. Je kunt wel €&nbsp;5 aan een goed doel geven.</span>
+              <span lang="en">You can’t pay for BackBird. You can give €&nbsp;5 to a charity.</span>
+            </h3>
+            <p>
+              <span lang="nl">BackBird is gratis en blijft dat. Wil je toch iets geven? Dan kan dat aan een van deze goede doelen. Je doneert rechtstreeks op hun eigen site en kiest daar zelf het bedrag.</span>
+              <span lang="en">BackBird is free and stays free. If you would still like to give something, you can give to one of these charities. You donate directly on their own site and choose the amount there.</span>
+            </p>
+            <div class="charities">
+              <a href="https://www.vogelbescherming.nl/steun-ons/doneer" rel="noopener">
+                <strong>Vogelbescherming Nederland</strong>
+                <span lang="nl">Voor vogels die nog wél vliegen</span>
+                <span lang="en">For birds that are still flying</span>
+              </a>
+              <a href="https://doneer.rodekruis.nl/doneer" rel="noopener">
+                <strong>Het Rode Kruis</strong>
+                <span lang="nl">Noodhulp, dichtbij en ver weg</span>
+                <span lang="en">Emergency aid, near and far</span>
+              </a>
+            </div>
+            <p class="sponsor">
+              <span lang="nl">BackBird wordt mogelijk gemaakt door <a href="https://www.hyva.io/" rel="noopener">Hyvä</a>.</span>
+              <span lang="en">BackBird is made possible by <a href="https://www.hyva.io/" rel="noopener">Hyvä</a>.</span>
+            </p>
+            <p class="meta">
+              <span lang="nl">BackBird is niet verbonden aan deze goede doelen en ontvangt niets van je gift.</span>
+              <span lang="en">BackBird is not affiliated with these charities and receives nothing from your gift.</span>
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>
+            <span lang="nl">Goed om te weten</span>
+            <span lang="en">Good to know</span>
+          </h2>
+          <ul class="plain">
+            <li>
+              <span lang="nl">Dit is een vroege versie. Controleer cijfers met je boekhouder voordat je erop vertrouwt voor een aangifte.</span>
+              <span lang="en">This is an early version. Check figures with your accountant before relying on them for a tax return.</span>
+            </li>
+            <li>
+              <span lang="nl">Bewaar je zipbestanden: die zijn je archief. BackBird helpt je er een back-up van te maken.</span>
+              <span lang="en">Keep your zip files: they are your archive. BackBird helps you back them up.</span>
+            </li>
+            <li class="mac">
+              <span lang="nl">Installeren: open het gedownloade bestand en sleep BackBird naar Programma's.</span>
+              <span lang="en">To install: open the downloaded file and drag BackBird to Applications.</span>
+            </li>
+            <li class="windows">
+              <span lang="nl">Installeren: open het gedownloade bestand. BackBird is niet ondertekend, dus Windows kan waarschuwen voor een onbekende uitgever. Kies dan <em>Meer informatie</em> en <em>Toch uitvoeren</em>. Je hebt geen beheerdersrechten nodig.</span>
+              <span lang="en">To install: open the downloaded file. BackBird is not signed, so Windows may warn about an unknown publisher. Choose <em>More info</em> and then <em>Run anyway</em>. You do not need administrator rights.</span>
+            </li>
+            <li class="windows">
+              <span lang="nl">De Windows-versie is nieuw. Werkt er iets niet, <a href="https://github.com/wigman/backbird/issues">laat het weten</a>.</span>
+              <span lang="en">The Windows version is new. If something does not work, <a href="https://github.com/wigman/backbird/issues">let me know</a>.</span>
+            </li>
+            <li class="linux">
+              <span lang="nl">Installeren op Ubuntu of Debian: <code>sudo apt install ./backbird_0.2.0_amd64.deb</code>. Op Fedora: <code>sudo dnf install ./backbird-0.2.0-1.x86_64.rpm</code>.</span>
+              <span lang="en">To install on Ubuntu or Debian: <code>sudo apt install ./backbird_0.2.0_amd64.deb</code>. On Fedora: <code>sudo dnf install ./backbird-0.2.0-1.x86_64.rpm</code>.</span>
+            </li>
+            <li class="linux">
+              <span lang="nl">De Linux-versie is nieuw. Werkt er iets niet, <a href="https://github.com/wigman/backbird/issues">laat het weten</a>.</span>
+              <span lang="en">The Linux version is new. If something does not work, <a href="https://github.com/wigman/backbird/issues">let me know</a>.</span>
+            </li>
+            <li>
+              <span lang="nl">BackBird kan zelf kijken of er een nieuwe versie is. Dat staat uit tot je het aanzet bij Instellingen → Updates. Heb je nog 0.1.0? Download dan deze versie en installeer hem eroverheen.</span>
+              <span lang="en">BackBird can check for new versions itself. That is off until you switch it on under Settings → Updates. Still on 0.1.0? Download this version and install it over the old one.</span>
+            </li>
+            <li class="mac">
+              <span lang="nl">Op de Mac is er alleen een versie voor Apple Silicon.</span>
+              <span lang="en">On the Mac there is only a version for Apple Silicon.</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <span lang="nl">BackBird is onafhankelijk en niet verbonden aan of goedgekeurd door Moneybird. Moneybird is een merk van de respectieve eigenaar.</span>
+        <span lang="en">BackBird is independent and not affiliated with or endorsed by Moneybird. Moneybird is a trademark of its respective owner.</span>
+      </footer>
+    </div>
+
+    <script>
+      // Dutch by default; a choice for English is remembered.
+      const root = document.documentElement;
+      const stored = (() => {
+        try {
+          return localStorage.getItem("lang");
+        } catch {
+          return null;
+        }
+      })();
+      const pick = (lang) => {
+        root.lang = lang;
+        try {
+          localStorage.setItem("lang", lang);
+        } catch {}
+      };
+      root.lang = stored === "en" ? "en" : "nl";
+      // Mac first; the switch changes the downloads, the screenshots and the install steps together.
+      const showSystem = (os) => {
+        root.dataset.os = os;
+        for (const button of document.querySelectorAll("[data-system]")) button.setAttribute("aria-pressed", String(button.dataset.system === os));
+      };
+      showSystem("mac");
+      for (const button of document.querySelectorAll("[data-system]")) button.addEventListener("click", () => showSystem(button.dataset.system));
+      for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => pick(button.dataset.lang));
+    </script>
+  </body>
+</html>
